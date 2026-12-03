@@ -37,6 +37,8 @@ const { title, description, image = FallbackImage } = Astro.props;
 		localStorage.getItem('theme') ||
 		(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 	document.documentElement.dataset.theme = theme;
+	const fontSize = localStorage.getItem('font-size') || '19';
+	document.documentElement.dataset.fontSize = fontSize;
 </script>
 
 <!-- Font -->

@@ -9,6 +9,33 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.countdown {
+				margin: 2em 0;
+				padding: 1.5em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 8px;
+				background: var(--surface);
+				text-align: center;
+			}
+			.countdown-label {
+				margin: 0 0 0.25em 0;
+				color: rgb(var(--gray));
+				font-size: 0.95em;
+				letter-spacing: 0.03em;
+			}
+			.countdown-days {
+				margin: 0;
+				color: rgb(var(--black));
+				font-size: 2em;
+				line-height: 1.2;
+			}
+			.countdown-date {
+				margin: 0.5em 0 0 0;
+				color: var(--accent);
+				font-size: 0.95em;
+			}
+		</style>
 	</head>
 	<body>
 		<Header />
@@ -18,6 +45,12 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 				My name is <strong>Sergio</strong>. This is my personal page — a small place on the web
 				where I share a bit about myself and write occasionally.
 			</p>
+
+			<section class="countdown" aria-label="Dream Theater countdown">
+				<p class="countdown-label">Dream Theater — Madrid</p>
+				<p class="countdown-days"><span id="dt-days">…</span> <span id="dt-days-label">days to go</span></p>
+				<p class="countdown-date">November 21, 2027</p>
+			</section>
 
 			<h2>About me</h2>
 			<p>
@@ -99,5 +132,29 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			</p>
 		</main>
 		<Footer />
+		<script is:inline>
+			(() => {
+				const target = new Date(2027, 10, 21);
+				const now = new Date();
+				const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+				const diff = Math.ceil((target - today) / 86400000);
+				const daysEl = document.getElementById('dt-days');
+				const labelEl = document.getElementById('dt-days-label');
+				if (!daysEl || !labelEl) return;
+				if (diff > 1) {
+					daysEl.textContent = String(diff);
+					labelEl.textContent = 'days to go';
+				} else if (diff === 1) {
+					daysEl.textContent = '1';
+					labelEl.textContent = 'day to go';
+				} else if (diff === 0) {
+					daysEl.textContent = 'Today!';
+					labelEl.textContent = '';
+				} else {
+					daysEl.textContent = String(Math.abs(diff));
+					labelEl.textContent = 'days since the show';
+				}
+			})();
+		</script>
 	</body>
 </html>
