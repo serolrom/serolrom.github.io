@@ -43,6 +43,52 @@ html[data-style='vintage'] {
 
 html[data-style='professional'] {
 	--font-body: 'Inter', system-ui, -apple-system, sans-serif;
+	--base-font-size: 17px;
+	--accent: #2f5da8;
+	--accent-dark: #1f4278;
+	--black: 28, 35, 48;
+	--gray: 90, 102, 122;
+	--gray-light: 214, 224, 238;
+	--gray-dark: 40, 52, 72;
+	--bg: #f3f7fc;
+	--bg-gradient: rgba(214, 224, 238, 0.55), #f3f7fc;
+	--surface: #ffffff;
+	--box-shadow: 0 1px 3px rgba(47, 93, 168, 0.08), 0 8px 24px rgba(47, 93, 168, 0.08);
+}
+
+html[data-theme='dark'][data-style='professional'] {
+	--accent: #7aa7e6;
+	--accent-dark: #a8c7f2;
+	--black: 228, 235, 245;
+	--gray: 160, 175, 196;
+	--gray-light: 52, 66, 86;
+	--gray-dark: 228, 235, 245;
+	--bg: #141b26;
+	--bg-gradient: rgba(52, 66, 86, 0.35), #141b26;
+	--surface: #1c2533;
+	--box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+html[data-style='professional'][data-font-size='17'] {
+	--base-font-size: 15px;
+}
+
+html[data-style='professional'][data-font-size='19'] {
+	--base-font-size: 17px;
+}
+
+html[data-style='professional'][data-font-size='21'] {
+	--base-font-size: 19px;
+}
+
+html[data-style='professional'][data-font-size='23'] {
+	--base-font-size: 21px;
+}
+
+html[data-style='professional'] .tile,
+html[data-style='professional'] .hero-photo img,
+html[data-style='professional'] .countdown {
+	border-radius: 0;
 }
 
 [data-theme='dark'] {
