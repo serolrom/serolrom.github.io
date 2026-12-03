@@ -1,0 +1,103 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`About | ${SITE_TITLE}`} description="A bit about Sergio." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Hi there!</h1>
+			<p>
+				My name is <strong>Sergio</strong>. This is my personal page — a small place on the web
+				where I share a bit about myself and write occasionally.
+			</p>
+
+			<h2>About me</h2>
+			<p>
+				I'm a happy husband (that's something not everybody can say). By the time you read this,
+				I'm between forty-many and fifty-something; while by no means athletic, I admit to being
+				satisfied with my looks.
+			</p>
+			<p>
+				Father of three (am I entitled to feel as some kind of superhero?). I live and work in
+				Madrid, Spain. Overall I can't complain — it's fairly good to be me.
+			</p>
+			<p>
+				This is surely not enough for you to get an idea about <em>who</em> I am. Well, as they
+				say, <em>tell me what your hobbies are and I'll tell you who you are</em>.
+			</p>
+
+			<h2>Hobbies</h2>
+			<p>
+				I've had a good number of them. I'm the kind that gets hooked by almost anything that hides
+				some mystery that can be unveiled with practice, study, and improvement. Some have lasted
+				over the years, some were temporary, but all of them have been important to me.
+			</p>
+			<ul>
+				<li>
+					<strong>Aviation</strong> has been my deepest obsession ever. I'm happy to practice both
+					the real deal (I have my
+					<a href="https://en.wikipedia.org/wiki/Tecnam_P2002_Sierra">ULM</a> license) and
+					simulation.
+				</li>
+				<li>
+					<strong>Guitar</strong>; I have one
+					<a href="https://www.instagram.com/p/kh5hCTHe7_/">electric</a> and one
+					<a href="https://www.instagram.com/p/MoEmFMne6k/">acoustic</a> guitar. My skills went
+					rusty long ago, and I'm nowadays back to it. And no, I'm not a good musician.
+				</li>
+				<li>
+					<strong>Motorbikes</strong>; I had my first bike at the age of 10 or so. I've had nearly
+					20 different bikes until the birth of my first kid in 2010. That's roughly 35 years
+					biking. More than a hobby, biking was a way of life for more than half of it.
+				</li>
+				<li>
+					I'm a certified <strong>dog trainer</strong>. I got my trainer certificate working with
+					Mara, my West Highland White Terrier. She did great. Rest in peace. I also had a Belgian
+					Shepherd, Judy. She was awesome.
+					<a href="https://www.instagram.com/p/NouNMyne_7/">Both were</a>.
+				</li>
+				<li>
+					<strong>Archery</strong>; I used to have a
+					<a href="https://en.wikipedia.org/wiki/Compound_bow">compound bow</a> and visited an
+					archery club with friends quite often.
+				</li>
+				<li>
+					<strong>Photography</strong>. I can shoot with a reflex camera in full-manual mode and get
+					the picture I want. I currently own a
+					<a href="https://en.wikipedia.org/wiki/Canon_EOS_50D">Canon EOS 50D</a>. I can also
+					process photographs in Photoshop, and sometimes use that skill to paint liveries for
+					flight simulator planes.
+				</li>
+				<li>
+					<strong>Cockpit gaming</strong>; besides flight simulation, I also play other games, but
+					most of them involve driving, piloting, sailing, or handling some kind of vehicle.
+				</li>
+				<li><strong>Zen meditation</strong>; though I've only been relatively successful at it.</li>
+				<li>
+					<strong>Writing</strong>; they say a man has to do three things in life, and one of them
+					is to write a book. I've attempted it more than twice, and I'm still struggling. Blogging,
+					journalling, and other forms of writing haven't been much more successful for me. But hey,
+					I'm still in time.
+				</li>
+				<li><strong>I use <a href="https://archlinux.org/">Arch</a></strong>, by the way.</li>
+			</ul>
+
+			<h2>Contact</h2>
+			<p>
+				You can find me on
+				<a href="https://mastodon.social/@sergio_250501" rel="me">Mastodon</a> or reach me by
+				email at
+				<a href="mailto:scary-glue-liking@duck.com">scary-glue-liking@duck.com</a>.
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Profile photo placeholder">
+  <rect width="400" height="400" fill="#d8ccb8"/>
+  <circle cx="200" cy="150" r="70" fill="#b8a88e"/>
+  <ellipse cx="200" cy="360" rx="140" ry="110" fill="#b8a88e"/>
+  <text x="200" y="215" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#5c4a32">Photo</text>
+</svg>

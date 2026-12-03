@@ -1,8 +1,15 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const latestPost = posts[0];
 ---
 
 <!doctype html>
@@ -10,126 +17,130 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 		<style>
-			.countdown {
-				margin: 2em 0;
+			.hero {
+				display: grid;
+				grid-template-columns: minmax(180px, 280px) 1fr;
+				gap: 2em;
+				align-items: center;
+				margin-bottom: 2.5em;
+			}
+			.hero-photo img {
+				width: 100%;
+				aspect-ratio: 1 / 1;
+				object-fit: cover;
+				border-radius: 12px;
+				border: 1px solid rgb(var(--gray-light));
+				background: var(--surface);
+			}
+			.hero-intro h1 {
+				margin-bottom: 0.4em;
+			}
+			.hero-intro p {
+				margin: 0;
+				font-size: 1.05em;
+			}
+			.tiles {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 1.5em;
+			}
+			.tile {
+				display: flex;
+				flex-direction: column;
 				padding: 1.5em;
 				border: 1px solid rgb(var(--gray-light));
-				border-radius: 8px;
+				border-radius: 12px;
 				background: var(--surface);
-				text-align: center;
+				min-width: 0;
 			}
-			.countdown-label {
-				margin: 0 0 0.25em 0;
+			.tile h2 {
+				font-size: 1.3em;
+				margin-bottom: 0.75em;
+			}
+			.tile p {
+				margin: 0 0 0.75em 0;
+			}
+			.tile .meta {
 				color: rgb(var(--gray));
-				font-size: 0.95em;
-				letter-spacing: 0.03em;
+				font-size: 0.9em;
+			}
+			.tile .read-more {
+				margin-top: auto;
+				padding-top: 0.5em;
+				font-weight: 700;
 			}
 			.countdown-days {
 				margin: 0;
 				color: rgb(var(--black));
-				font-size: 2em;
+				font-size: 2.2em;
 				line-height: 1.2;
 			}
 			.countdown-date {
 				margin: 0.5em 0 0 0;
 				color: var(--accent);
-				font-size: 0.95em;
+			}
+			.placeholder {
+				color: rgb(var(--gray));
+				font-style: italic;
+			}
+			@media (max-width: 900px) {
+				.tiles {
+					grid-template-columns: 1fr;
+				}
+			}
+			@media (max-width: 720px) {
+				.hero {
+					grid-template-columns: 1fr;
+					gap: 1.25em;
+				}
+				.hero-photo {
+					max-width: 240px;
+				}
 			}
 		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>Hi there!</h1>
-			<p>
-				My name is <strong>Sergio</strong>. This is my personal page — a small place on the web
-				where I share a bit about myself and write occasionally.
-			</p>
-
-			<section class="countdown" aria-label="Dream Theater countdown">
-				<p class="countdown-label">Dream Theater — Madrid</p>
-				<p class="countdown-days"><span id="dt-days">…</span> <span id="dt-days-label">days to go</span></p>
-				<p class="countdown-date">November 21, 2027</p>
+			<section class="hero">
+				<div class="hero-photo">
+					<img src="/profile-placeholder.svg" alt="Portrait placeholder" width="400" height="400" />
+				</div>
+				<div class="hero-intro">
+					<h1>Hello, I'm Sergio.</h1>
+					<p>
+						Welcome to my little corner of the web. I write about things I learn, hobbies I enjoy,
+						and whatever else catches my curiosity — from Arch Linux to music, aviation, and beyond.
+					</p>
+				</div>
 			</section>
 
-			<h2>About me</h2>
-			<p>
-				I'm a happy husband (that's something not everybody can say). By the time you read this,
-				I'm between forty-many and fifty-something; while by no means athletic, I admit to being
-				satisfied with my looks.
-			</p>
-			<p>
-				Father of three (am I entitled to feel as some kind of superhero?). I live and work in
-				Madrid, Spain. Overall I can't complain — it's fairly good to be me.
-			</p>
-			<p>
-				This is surely not enough for you to get an idea about <em>who</em> I am. Well, as they
-				say, <em>tell me what your hobbies are and I'll tell you who you are</em>.
-			</p>
+			<section class="tiles" aria-label="Highlights">
+				<article class="tile">
+					<h2>From the blog</h2>
+					{latestPost ? (
+						<>
+							<p class="meta"><FormattedDate date={latestPost.data.pubDate} /></p>
+							<p><strong>{latestPost.data.title}</strong></p>
+							<p>{latestPost.data.description}</p>
+							<p class="read-more"><a href={`/blog/${latestPost.id}/`}>Read the post</a></p>
+						</>
+					) : (
+						<p class="placeholder">No posts yet.</p>
+					)}
+				</article>
 
-			<h2>Hobbies</h2>
-			<p>
-				I've had a good number of them. I'm the kind that gets hooked by almost anything that hides
-				some mystery that can be unveiled with practice, study, and improvement. Some have lasted
-				over the years, some were temporary, but all of them have been important to me.
-			</p>
-			<ul>
-				<li>
-					<strong>Aviation</strong> has been my deepest obsession ever. I'm happy to practice both
-					the real deal (I have my
-					<a href="https://en.wikipedia.org/wiki/Tecnam_P2002_Sierra">ULM</a> license) and
-					simulation.
-				</li>
-				<li>
-					<strong>Guitar</strong>; I have one
-					<a href="https://www.instagram.com/p/kh5hCTHe7_/">electric</a> and one
-					<a href="https://www.instagram.com/p/MoEmFMne6k/">acoustic</a> guitar. My skills went
-					rusty long ago, and I'm nowadays back to it. And no, I'm not a good musician.
-				</li>
-				<li>
-					<strong>Motorbikes</strong>; I had my first bike at the age of 10 or so. I've had nearly
-					20 different bikes until the birth of my first kid in 2010. That's roughly 35 years
-					biking. More than a hobby, biking was a way of life for more than half of it.
-				</li>
-				<li>
-					I'm a certified <strong>dog trainer</strong>. I got my trainer certificate working with
-					Mara, my West Highland White Terrier. She did great. Rest in peace. I also had a Belgian
-					Shepherd, Judy. She was awesome.
-					<a href="https://www.instagram.com/p/NouNMyne_7/">Both were</a>.
-				</li>
-				<li>
-					<strong>Archery</strong>; I used to have a
-					<a href="https://en.wikipedia.org/wiki/Compound_bow">compound bow</a> and visited an
-					archery club with friends quite often.
-				</li>
-				<li>
-					<strong>Photography</strong>. I can shoot with a reflex camera in full-manual mode and get
-					the picture I want. I currently own a
-					<a href="https://en.wikipedia.org/wiki/Canon_EOS_50D">Canon EOS 50D</a>. I can also
-					process photographs in Photoshop, and sometimes use that skill to paint liveries for
-					flight simulator planes.
-				</li>
-				<li>
-					<strong>Cockpit gaming</strong>; besides flight simulation, I also play other games, but
-					most of them involve driving, piloting, sailing, or handling some kind of vehicle.
-				</li>
-				<li><strong>Zen meditation</strong>; though I've only been relatively successful at it.</li>
-				<li>
-					<strong>Writing</strong>; they say a man has to do three things in life, and one of them
-					is to write a book. I've attempted it more than twice, and I'm still struggling. Blogging,
-					journalling, and other forms of writing haven't been much more successful for me. But hey,
-					I'm still in time.
-				</li>
-				<li><strong>I use <a href="https://archlinux.org/">Arch</a></strong>, by the way.</li>
-			</ul>
+				<article class="tile">
+					<h2>Dream Theater — Madrid</h2>
+					<p class="countdown-days"><span id="dt-days">…</span> <span id="dt-days-label">days to go</span></p>
+					<p class="countdown-date">November 21, 2027</p>
+				</article>
 
-			<h2>Contact</h2>
-			<p>
-				You can find me on
-				<a href="https://mastodon.social/@sergio_250501" rel="me">Mastodon</a> or reach me by
-				email at
-				<a href="mailto:scary-glue-liking@duck.com">scary-glue-liking@duck.com</a>.
-			</p>
+				<article class="tile">
+					<h2>Coming soon</h2>
+					<p class="placeholder">This space is waiting for something interesting. Stay tuned.</p>
+				</article>
+			</section>
 		</main>
 		<Footer />
 		<script is:inline>
