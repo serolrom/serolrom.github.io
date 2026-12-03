@@ -47,6 +47,7 @@ import HeaderLink from './HeaderLink.astro';
 				<button id="font-decrease" type="button" aria-label="Decrease font size">A-</button>
 				<button id="font-increase" type="button" aria-label="Increase font size">A+</button>
 			</div>
+			<button id="style-toggle" type="button" aria-label="Toggle site style">Vintage</button>
 			<button id="theme-toggle" type="button" aria-label="Toggle dark mode">
 				<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" width="24" height="24">
 					<path
@@ -89,6 +90,20 @@ import HeaderLink from './HeaderLink.astro';
 		const current = document.documentElement.dataset.fontSize || '19';
 		const index = Math.min(fontSizes.length - 1, fontSizes.indexOf(current) + 1);
 		setFontSize(fontSizes[index]);
+	});
+
+	const styleToggle = document.getElementById('style-toggle');
+	const styleLabels = { vintage: 'Vintage', professional: 'Pro' };
+	const applyStyleLabel = (style) => {
+		if (styleToggle) styleToggle.textContent = styleLabels[style] || 'Vintage';
+	};
+	applyStyleLabel(document.documentElement.dataset.style || 'vintage');
+	styleToggle?.addEventListener('click', () => {
+		const current = document.documentElement.dataset.style === 'professional' ? 'professional' : 'vintage';
+		const next = current === 'vintage' ? 'professional' : 'vintage';
+		document.documentElement.dataset.style = next;
+		localStorage.setItem('site-style', next);
+		applyStyleLabel(next);
 	});
 </script>
 <style>
@@ -137,6 +152,7 @@ import HeaderLink from './HeaderLink.astro';
 		gap: 0.25em;
 	}
 	.font-controls button,
+	#style-toggle,
 	#theme-toggle {
 		display: inline-flex;
 		align-items: center;
@@ -151,6 +167,7 @@ import HeaderLink from './HeaderLink.astro';
 		line-height: 1;
 	}
 	.font-controls button:hover,
+	#style-toggle:hover,
 	#theme-toggle:hover {
 		color: var(--accent);
 		border-color: var(--accent);

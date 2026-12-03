@@ -18,6 +18,7 @@
 	--box-shadow:
 		0 2px 6px rgba(107, 93, 74, 0.15), 0 8px 24px rgba(107, 93, 74, 0.2);
 	--base-font-size: 19px;
+	--font-body: 'Special Elite', 'Courier New', Courier, monospace;
 }
 
 html[data-font-size='17'] {
@@ -36,6 +37,14 @@ html[data-font-size='23'] {
 	--base-font-size: 23px;
 }
 
+html[data-style='vintage'] {
+	--font-body: 'Special Elite', 'Courier New', Courier, monospace;
+}
+
+html[data-style='professional'] {
+	--font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
 [data-theme='dark'] {
 	color-scheme: dark;
 	--accent: #d4a574;
@@ -52,7 +61,7 @@ html[data-font-size='23'] {
 }
 
 body {
-	font-family: 'Special Elite', 'Courier New', Courier, monospace;
+	font-family: var(--font-body);
 	margin: 0;
 	padding: 0;
 	text-align: left;

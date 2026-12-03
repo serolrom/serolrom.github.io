@@ -39,13 +39,15 @@ const { title, description, image = FallbackImage } = Astro.props;
 	document.documentElement.dataset.theme = theme;
 	const fontSize = localStorage.getItem('font-size') || '19';
 	document.documentElement.dataset.fontSize = fontSize;
+	const style = localStorage.getItem('site-style') || 'vintage';
+	document.documentElement.dataset.style = style;
 </script>
 
 <!-- Font -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-	href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap"
+	href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Special+Elite&display=swap"
 	rel="stylesheet"
 />
 
